@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisata Alam Indonesia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+          :root {
+            --bg-primary: #0b0c10;
+            --bg-secondary: #12141c;
+            --bg-card: rgba(22, 26, 38, 0.75);
+            --bg-glass: rgba(11, 12, 16, 0.85);
+            
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-hover: #b89628;
+            --terracotta: #c86d51;
+            
+            --text-main: #f1f3f7;
+            --text-muted: #9aa0b4;
+            --border-subtle: rgba(212, 175, 55, 0.2);
+            --border-hover: rgba(212, 175, 55, 0.6);
+            
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+      
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232736;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-primary);
+        }
+
+     
+        .container {
+            max-width: 1280px;
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            color: var(--gold-primary);
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: #ffffff;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 600px;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-hover));
+            color: #0b0c10;
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.45);
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+      
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+        }
+
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.2rem;
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+
+        .logo-text span {
+            color: var(--gold-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ==========================================
+           HERO SECTION
+           ========================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 6rem;
+            padding-bottom: 4rem;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11,12,16,0.4) 0%, rgba(11,12,16,0.95) 100%),
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+            transform: scale(1.05);
+            animation: heroZoom 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes heroZoom {
+            0% { transform: scale(1.05); }
+            100% { transform: scale(1.15); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            font:center;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-badge {
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--border-subtle);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            color: var(--gold-primary);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 4.8rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .hero-title span {
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-image: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+    
+        .search-box {
+            width: 100%;
+            max-width: 950px;
+            padding: 1.25rem;
+            border-radius: 20px;
+            background: rgba(18, 20, 28, 0.85);
+            border: 1px solid var(--border-subtle);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) auto;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-item {
+            display: flex;
+            flex-direction: column;
+            padding: 0.5rem 1rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .search-item:last-of-type {
+            border-right: none;
+        }
+
+        .search-item label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold-primary);
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .search-item select,
+        .search-item input {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .search-item option {
+            background-color: var(--bg-secondary);
+            color: var(--text-main);
+        }
+
+    
+        .stats-bar {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 2rem;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        
+        .destinations-section {
+            padding: 7rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--bg-secondary);
+            padding: 0.3rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.6rem 1.3rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--gold-primary);
+            color: #0b0c10;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .dest-card {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dest-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--border-hover);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .dest-img-wrap {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .dest-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .dest-card:hover .dest-img {
+            transform: scale(1.1);
+        }
+
+        .dest-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(11, 12, 16, 0.8);
+            border: 1px solid var(--border-subtle);
+            color: var(--gold-primary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+        }
+
+        .dest-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .dest-location {
+            font-size: 0.8rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .dest-title {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .dest-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-lamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .dest-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dest-price span {
+            display: block;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .dest-price strong {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: #ffffff;
+        }
+
+        /* ==========================================
+           CURATED EXPERIENCES
+           ========================================== */
+        .experiences-section {
+            padding: 7rem 0;
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .exp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3.5rem;
+        }
+
+        .exp-card {
+            padding: 2.5rem 2rem;
+            text-align: left;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--gold-primary);
+            transition: var(--transition-smooth);
+        }
+
+        .exp-card:hover::before {
+            height: 100%;
+        }
+
+        .exp-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-hover);
+        }
+
+        .exp-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--border-subtle);
+            color: var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .exp-card:hover .exp-icon {
+            background: var(--gold-primary);
+            color: #0b0c10;
+        }
+
+        .exp-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 0.8rem;
+        }
+
+        .exp-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+       
+        .gallery-section {
+            padding: 7rem 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 280px;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(11,12,16,0.9) 0%, transparent 70%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-text {
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+       
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: var(--text-main);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .lightbox-close:hover {
+            color: var(--gold-primary);
+        }
+
+      
+        .testimonials-section {
+            padding: 7rem 0;
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3.5rem;
+        }
+
+        .testi-card {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .testi-card:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.05);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .testi-quote {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-style: italic;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .testi-quote::before {
+            content: '“';
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            color: var(--gold-primary);
+            opacity: 0.2;
+            position: absolute;
+            top: -2rem;
+            left: -1rem;
+        }
+
+        .testi-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testi-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--gold-primary);
+        }
+         
+
+
+
+
+        .testi-name {
+            font-weight: 700;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        .testi-role {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        
+        .cta-section {
+            padding: 7rem 0;
+            position: relative;
+        }
+
+        .cta-box {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(22, 26, 38, 0.9), rgba(18, 20, 28, 0.95));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .cta-form {
+            display: flex;
+            max-width: 500px;
+            margin: 2rem auto 0;
+            gap: 0.5rem;
+        }
+
+        .cta-input {
+            flex-grow: 1;
+            padding: 0.9rem 1.5rem;
+            border-radius: 50px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .cta-input:focus {
+            border-color: var(--gold-primary);
+        }
+
+       
+        footer {
+            background: #07080a;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 1rem;
+            max-width: 320px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-heading);
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-primary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .social-icons a:hover {
+            background: var(--gold-primary);
+            color: #0b0c10;
+        }
+
+       
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-box {
+            max-width: 700px;
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            position: relative;
+            height: 250px;
+        }
+
+        .modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 36px;
+            height: 36px;
+            background: rgba(11, 12, 16, 0.8);
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+       
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .gallery-item.wide {
+                grid-column: span 1;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-glass);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .search-box {
+                grid-template-columns: 1fr;
+            }
+
+            .search-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                padding-bottom: 0.8rem;
+            }
+
+            .stats-bar {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">D</div>
+                <div class="logo-text">Wisata Alam<span>Indonesia</span></div>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#destinasi">Destinasi</a></li>
+                <li><a href="#pengalaman">Pengalaman</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+
+            <div style="display: flex; align-items: center;  gap: 1rem;">
+                <a href="#destinasi" class="btn-gold" style="padding: 0.6rem 1.4rem; font-size: 0.75rem;">Pesan Sekarang</a>
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" id="beranda">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-crown" style="margin-right: 0.4rem;"></i> Pemandangan yang menawan
+            </div>
+            <h1 class="hero-title">
+                Jelajahi Pesona <span>Keindahan Alam Di Indonesia</span>
+            </h1>
+            <p class="hero-description">
+                Indonesia dikenal sebagai negara dengan yang memiliki cukup banyak pemandangan alam yang indah.
+            </p>
+
+            <!-- Interaktif Filter Box -->
+            <div class="search-box">
+                <div class="search-item">
+                    <label><i class="fa-solid fa-compass"></i> Tujuan</label>
+                    <select id="searchRegion">
+                        <option value="all">Semua Destinasi</option>
+                        <option value="pantai">Wisata Bahari & Pantai</option>
+                        <option value="gunung">Pegunungan & Alam</option>
+                        <option value="budaya">Warisan Budaya</option>
+                    </select>
+                </div>
+
+                <div class="search-item">
+                    <label><i class="fa-solid fa-calendar"></i> Tanggal</label>
+                    <input type="date" id="searchDate">
+                </div>
+
+                <div class="search-item">
+                    <label><i class="fa-solid fa-user-group"></i> Tamu</label>
+                    <select id="searchGuests">
+                        <option value="1">1-2 Orang (Privat)</option>
+                        <option value="2">3-6 Orang (Keluarga)</option>
+                        <option value="3">7+ Orang (Rombongan)</option>
+                    </select>
+                </div>
+
+                <button class="btn-gold" onclick="handleSearch()">
+                    <i class="fa-solid fa-magnifying-glass"></i> Cari
+                </button>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-num">40+</div>
+                    <div class="stat-label">Destinasi Kurasi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">100%</div>
+                    <div class="stat-label">Karbon Netral</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">15rb+</div>
+                    <div class="stat-label">Wisatawan Puas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">4.95</div>
+                    <div class="stat-label">Rating Keunggulan</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FEATURED DESTINATIONS ================= -->
+    <section class="destinations-section" id="destinasi">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">Destinasi Pilihan</span>
+                    <h2 class="section-title">Surga Tersembunyi Nusantara</h2>
+                </div>
+
+                <div class="filter-tabs">
+                    <button class="filter-btn active" onclick="filterDestinations('all', this)">Semua</button>
+                    <button class="filter-btn" onclick="filterDestinations('pantai', this)">Pantai</button>
+                    <button class="filter-btn" onclick="filterDestinations('gunung', this)">Gunung</button>
+                    <button class="filter-btn" onclick="filterDestinations('budaya', this)">Budaya</button>
+                </div>
+            </div>
+
+            <div class="destinations-grid" id="destinationsGrid">
+                <!-- Data populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CURATED EXPERIENCES ================= -->
+    <section class="experiences-section" id="pengalaman">
+        <div class="container">
+            <div style="text-align: center; max-width: 650px; margin: 0 auto;">
+                <span class="section-tag">Pengalaman Eksklusif</span>
+                <h2 class="section-title">Gaya Perjalanan Mewah Anda</h2>
+                <p class="section-subtitle">Didesain khusus untuk memenuhi ekspektasi tertinggi Anda dalam menjelajahi keindahan Indonesia.</p>
+            </div>
+
+            <div class="exp-grid">
+                <div class="glass-card exp-card">
+                    <div class="exp-icon"><i class="fa-solid fa-ship"></i></div>
+                    <h3 class="exp-title">Yacht & Sailing Privat</h3>
+                    <p class="exp-desc">Jelajahi perairan kristal Raja Ampat dan Komodo dengan kapal pesiar mewah berfasilitas bintang lima.</p>
+                </div>
+
+                <div class="glass-card exp-card">
+                    <div class="exp-icon"><i class="fa-solid fa-spa"></i></div>
+                    <h3 class="exp-title">Eco-Luxury Wellness</h3>
+                    <p class="exp-desc">Nikmati peremajaan jiwa di resor tersembunyi di tengah hutan tropis Bali dengan perawatan spa holistik.</p>
+                </div>
+
+                <div class="glass-card exp-card">
+                    <div class="exp-icon"><div class="exp-icon"><i class="fa-solid fa-mountain-sun"></i></div></div>
+                    <h3 class="exp-title">Ekspedisi Puncak</h3>
+                    <p class="exp-desc">Pemandangan matahari terbit di atas Bromo & Rinjani dengan pelayanan pemandu berpengalaman.</p>
+                </div>
+
+                <div class="glass-card exp-card">
+                    <div class="exp-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <h3 class="exp-title">Wisata Kuliner Warisan</h3>
+                    <p class="exp-desc">Santap malam romantis dan privat dengan hidangan autentik olahan koki ternama tanah air.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PHOTO GALLERY ================= -->
+    <section class="gallery-section" id="galeri">
+        <div class="container">
+            <span class="section-tag">Galeri Momen</span>
+            <h2 class="section-title">Sekilas Keindahan Travel</h2>
+
+            <div class="gallery-grid">
+                <div class="gallery-item wide" onclick="openLightbox('https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?q=80&w=1200&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?q=80&w=800&auto=format&fit=crop" alt="Raja Ampat">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Karst Kepulauan Raja Ampat</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=800&auto=format&fit=crop" alt="Ubud Bali">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Keheningan Resor Ubud</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?q=80&w=1200&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?q=80&w=800&auto=format&fit=crop" alt="Gunung Bromo">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Sunrise Megah Bromo</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=1200&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=800&auto=format&fit=crop" alt="Labuan Bajo">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Laut Pulau Padar</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item wide" onclick="openLightbox('https://images.unsplash.com/photo-1596402184320-417e7178b2cd?q=80&w=1200&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd?q=80&w=800&auto=format&fit=crop" alt="Toraja">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Rumah Adat Tongkonan Toraja</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="testimonials-section">
+        <div class="container">
+            <span class="section-tag">Anggota
+            </span>
+            <h2 class="section-title">Profil Anggota</h2>
+
+            <div class="testi-grid">
+                <div class="glass-card testi-card">
+                    <div class="testi-quote">
+                        "Jangan lupa berwisata biar ga stres."
+                    </div>
+                    <div class="testi-user">
+                        <img src="pray.png" alt="User" class="testi-avatar">
+                        <div>
+                            <div class="testi-name">Prayankha B.V</div>
+                            <div class="testi-role">Student</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card testi-card">
+                    <div class="testi-quote">
+                        "Apapun yang terjadi, berwisata solusinya."
+                    </div>
+                    <div class="testi-user">
+                        <img src="Ken.png" alt="User" class="testi-avatar">
+                        <div>
+                            <div class="testi-name">Niken. N</div>
+                            <div class="testi-role">Student</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card testi-card">
+                    <div class="testi-quote">
+                        "Berwisatalah dengan ketenangan dan IQ."
+                    </div>
+                    <div class="testi-user">
+                        <img src="Rai.png" alt="User" class="testi-avatar">
+                        <div>
+                            <div class="testi-name">Raisya</div>
+                            <div class="testi-role">Student</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NEWSLETTER CTA ================= -->
+    <section class="cta-section" id="kontak">
+        <div class="container">
+            <div class="glass-card cta-box">
+                <span class="section-tag">Bergabung Bersama Kami</span>
+                <h2 class="section-title">Dapatkan Undangan Tur Eksklusif</h2>
+                <p class="section-subtitle" style="margin: 0 auto;">Daftarkan email Anda untuk menerima direktori destinasi rahasia dan penawaran terbatas privat.</p>
+                
+                <form class="cta-form" onsubmit="handleSubscribe(event)">
+                    <input type="email" required placeholder="Masukkan alamat email Anda" class="cta-input">
+                    <button type="submit" class="btn-gold">Daftar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">D</div>
+                        <div class="logo-text">WISATA ALAM<span>INDONESIA</span></div>
+                    </a>
+                    <p>Menghadirkan standar baru dalam pariwisata kemewahan nusantara yang mengutamakan keberlanjutan dan autensitas budaya.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Destinasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="#destinasi">Raja Ampat</a></li>
+                        <li><a href="#destinasi">Labuan Bajo</a></li>
+                        <li><a href="#destinasi">Ubud Bali</a></li>
+                        <li><a href="#destinasi">Gunung Bromo</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Perusahaan</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Keberlanjutan</a></li>
+                        <li><a href="#">Mitra Komunitas</a></li>
+                        <li><a href="#">Karir</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Kontak VIP</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fa-solid fa-envelope" style="color:var(--gold-primary);"></i> vip@wisatawaindonesia.com</a></li>
+                        <li><a href="#"><i class="fa-solid fa-phone" style="color:var(--gold-primary);"></i> +62 21 800-900</a></li>
+                        <li><a href="#"><i class="fa-solid fa-location-dot" style="color:var(--gold-primary);"></i> Indonesia</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026.</div>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= LIGHTBOX MODAL ================= -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Enlarged View">
+    </div>
+
+    <!-- ================= DESTINATION DETAIL MODAL ================= -->
+    <div class="modal" id="detailModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <img id="modalImg" src="" alt="Detail Image">
+                <div class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></div>
+            </div>
+            <div class="modal-body">
+                <h3 class="modal-title" id="modalTitle">Judul Destinasi</h3>
+                <div id="modalLocation" style="color: var(--gold-primary); font-size:0.9rem; margin-bottom:1rem;"></div>
+                <p id="modalDesc" style="color: var(--text-muted); font-size: 0.9rem; line-height:1.6; margin-bottom:1.5rem;"></p>
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); right: 1rem;">
+                    <div>
+                        <span style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase;">Harga Mulai</span>
+                        <div id="modalPrice" style="font-family:var(--font-heading); font-size:1.4rem; color:#fff;"></div>
+                    </div>
+                    <button class="btn-gold" onclick="alert('Permintaan Pemesanan Berhasil Terkirim. Tim VIP Concierge kami akan menghubungi Anda.')">Pesan Tur Ini</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // DATA DESTINASI
+        const destinations = [
+            {
+                id: 1,
+                title: "Kepulauan Raja Ampat",
+                category: "pantai",
+                location: "Papua Barat, Indonesia",
+                price: "Rp 32.500.000",
+                image: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?q=80&w=800&auto=format&fit=crop",
+                tag: "Bahari & Yacht",
+                desc: "Jelajahi keanekaragaman hayati laut terbaik dunia dengan fasilitas kapal yacht privat, penginapan vila atas air, dan pemandu penyelam bersertifikat."
+            },
+            {
+                id: 2,
+                title: "Taman Nasional Komodo",
+                category: "pantai",
+                location: "Nusa Tenggara Timur",
+                price: "Rp 24.000.000",
+                image: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=800&auto=format&fit=crop",
+                tag: "Petualangan Eksklusif",
+                desc: "Pelayaran kemewahan melintasi pulau pasir merah muda, menyelam bersama Manta Ray, dan bertatap muka langsung dengan satwa purba Komodo."
+            },
+            {
+                id: 3,
+                title: "Resor Budaya Ubud",
+                category: "budaya",
+                location: "Bali, Indonesia",
+                price: "Rp 18.500.000",
+                image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=800&auto=format&fit=crop",
+                tag: "Ketenangan & Spa",
+                desc: "Nikmati ketenangan sejati di tengah lembah hijau Ubud dengan sesi yoga privat, kuliner organik bintang Michelin, dan terapi holistik."
+            },
+            {
+                id: 4,
+                title: "Gunung Bromo Sunrise",
+                category: "gunung",
+                location: "Jawa Timur, Indonesia",
+                price: "Rp 12.000.000",
+                image: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?q=80&w=800&auto=format&fit=crop",
+                tag: "Pegunungan & Glamping",
+                desc: "Pengalaman melihat fajar dari puncak Bromo dengan akomodasi glamping ultra-mewah, tur mobil 4x4 privat, dan jamuan malam di bawah bintang."
+            },
+            {
+                id: 5,
+                title: "Warisan Budaya Toraja",
+                category: "budaya",
+                location: "Sulawesi Selatan",
+                price: "Rp 16.500.000",
+                image: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?q=80&w=800&auto=format&fit=crop",
+                tag: "Eksplorasi Sejarah",
+                desc: "Menyelami magis kebudayaan arsitektur Tongkonan, kebun kopi pegunungan yang adem, serta ritual sejarah yang sarat keagungan."
+            },
+            {
+                id: 6,
+                title: "Danau Toba & Samosir",
+                category: "gunung",
+                location: "Sumatera Utara",
+                price: "Rp 14.000.000",
+                image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=800&auto=format&fit=crop",
+                tag: "Vila Danau Privat",
+                desc: "Menikmati keindahan danau vulkanik terbesar di dunia dari vila pribadi dengan perahu cepat dan jamuan tradisional khas Batak."
+            }
+        ];
+
+        // RENDER CARDS
+        function renderDestinations(items) {
+            const grid = document.getElementById('destinationsGrid');
+            grid.innerHTML = '';
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'glass-card dest-card';
+                card.innerHTML = `
+                    <div class="dest-img-wrap">
+                        <img src="${item.image}" alt="${item.title}" class="dest-img">
+                        <span class="dest-badge">${item.tag}</span>
+                    </div>
+                    <div class="dest-content">
+                        <div class="dest-location"><i class="fa-solid fa-location-dot"></i> ${item.location}</div>
+                        <h3 class="dest-title">${item.title}</h3>
+                        <p class="dest-desc">${item.desc}</p>
+                        <div class="dest-footer">
+                            <div class="dest-price">
+                                <span>Mulai Dari</span>
+                                <strong>${item.price}</strong>
+                            </div>
+                            <button class="btn-outline" style="padding:0.5rem 1rem; font-size:0.75rem;" onclick="openDetailModal(${item.id})">Detail</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // FILTER FUNCTION
+        function filterDestinations(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if(category === 'all') {
+                renderDestinations(destinations);
+            } else {
+                const filtered = destinations.filter(d => d.category === category);
+                renderDestinations(filtered);
+            }
+        }
+
+        // SEARCH HANDLE
+        function handleSearch() {
+            const region = document.getElementById('searchRegion').value;
+            if(region === 'all') {
+                renderDestinations(destinations);
+            } else {
+                const filtered = destinations.filter(d => d.category === region);
+                renderDestinations(filtered);
+            }
+            document.getElementById('destinasi').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // MODAL DETAIL
+        function openDetailModal(id) {
+            const item = destinations.find(d => d.id === id);
+            if(!item) return;
+
+            document.getElementById('modalImg').src = item.image;
+            document.getElementById('modalTitle').innerText = item.title;
+            document.getElementById('modalLocation').innerHTML = `<i class="fa-solid fa-location-dot"></i> ${item.location}`;
+            document.getElementById('modalDesc').innerText = item.desc;
+            document.getElementById('modalPrice').innerText = item.price;
+
+            document.getElementById('detailModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+
+        // LIGHTBOX
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // SUBSCRIBE FORM
+        function handleSubscribe(e) {
+            e.preventDefault();
+            alert('Terima kasih telah berlangganan! Undangan perjalanan privat akan dikirimkan ke email Anda.');
+            e.target.reset();
+        }
+
+        // STICKY HEADER & MOBILE NAV
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        document.getElementById('mobileToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // INIT ON LOAD
+        window.onload = function() {
+            renderDestinations(destinations);
+        }
+    </script>
+</body>
+</html>
